@@ -10,4 +10,6 @@ add_executable(tetris
         "shapes.hpp"
         field.cpp
         field.hpp
+        game.cpp
+        game.hpp
 )

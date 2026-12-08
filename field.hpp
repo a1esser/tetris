@@ -9,14 +9,13 @@ private:
     int width_ = 10;
     int arr_[22][10];
 
-
 public:
     Field();
 
     bool canPlace(const Figure &figure) const;
     void place(const Figure &figure);
     void moveLines(int line_number);
-    void clearLines();
+    int clearLines();
     bool isGameOver(const Figure& figure) const;
 };
 

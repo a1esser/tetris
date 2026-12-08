@@ -14,7 +14,6 @@ public:
     int getRotation() const;
     int getType() const;
 
-
 private:
     int type_;
     int rotation_;

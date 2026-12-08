@@ -54,7 +54,8 @@ void Field::moveLines(int line_number) {
     }
 }
 
-void Field::clearLines() {
+int Field::clearLines() {
+    int count_lines = 0;
     int i = height_ - 1;
     while (i >= 0) {
         int count = 0;
@@ -65,10 +66,12 @@ void Field::clearLines() {
         }
         if (count == width_) {
             moveLines(i);
+            count_lines++;
         }else {
             i--;
         }
     }
+    return count_lines;
 }
 
 bool Field::isGameOver(const Figure& figure) const {
