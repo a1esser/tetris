@@ -24,10 +24,12 @@ public:
 
     const Field& getField() const;
     const Figure& getCurrentFigure() const;
+    const Figure& getNextFigure() const;
 
     int getScore() const;
     int getLevel() const;
 
+    double getFallInterval() const;
 private:
     Field field_;
     Figure currentFigure_;
@@ -35,6 +37,7 @@ private:
 
     int score_;
     int level_;
+    int lines_;
 
     bool gameOver_;
     bool paused_;

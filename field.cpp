@@ -36,7 +36,7 @@ void Field::place(const Figure &figure) {
                 int field_y = figure.getY() + i;
                 int field_x = figure.getX() + j;
                 if (shape[i][j] == 1) {
-                    arr_[field_y][field_x] = 1;
+                    arr_[field_y][field_x] = figure.getType();
                 }
             }
         }
@@ -60,7 +60,7 @@ int Field::clearLines() {
     while (i >= 0) {
         int count = 0;
         for (int j = 0; j < width_; j++) {
-            if (arr_[i][j] == 1) {
+            if (arr_[i][j] != 0) {
                 count++;
             }
         }

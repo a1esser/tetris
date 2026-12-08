@@ -4,14 +4,14 @@
 Figure::Figure() {
     type_ = 1;
     x_ = 3;
-    y_ = 0;
+    y_ = 1;
     rotation_ = 0;
 }
 
 Figure::Figure(int type) {
     type_ = type;
     x_ = 3;
-    y_ = 0;
+    y_ = 1;
     rotation_ = 0;
 }
 
