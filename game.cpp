@@ -17,6 +17,7 @@ Game::Game() {
     currentFigure_ = Figure(randData());
     nextFigure_ = Figure(randData());
     gameOver_ = false;
+    paused_ = false;
 }
 
 //--------------------------------------------------------------------
@@ -53,6 +54,11 @@ void Game::calculateScore(int num) {
         score_ += 300;
     }else if (num == 4) {
         score_ += 400;
+    }
+
+    while (score_ >= 1000) {
+        score_ -= 1000;
+        level_ ++;
     }
 }
 
@@ -113,4 +119,20 @@ void Game::rotateFigure() {
             currentFigure_.turn();
         }
     }
+}
+
+const Field& Game::getField() const {
+    return field_;
+}
+
+const Figure& Game::getCurrentFigure() const {
+    return currentFigure_;
+}
+
+int Game::getScore() const {
+    return score_;
+}
+
+int Game::getLevel() const {
+    return level_;
 }

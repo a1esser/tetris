@@ -3,7 +3,6 @@
 
 #include "figure.hpp"
 #include "field.hpp"
-#include "shapes.hpp"
 
 class Game {
 public:
@@ -22,6 +21,12 @@ public:
 
     bool isPaused() const;
     bool isGameOver() const;
+
+    const Field& getField() const;
+    const Figure& getCurrentFigure() const;
+
+    int getScore() const;
+    int getLevel() const;
 
 private:
     Field field_;

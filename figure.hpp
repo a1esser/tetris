@@ -21,5 +21,4 @@ private:
     int y_;
 };
 
-
 #endif

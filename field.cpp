@@ -77,3 +77,15 @@ int Field::clearLines() {
 bool Field::isGameOver(const Figure& figure) const {
     return !canPlace(figure);
 }
+
+int Field::getWidth() const {
+    return width_;
+}
+
+int Field::getHeight() const {
+    return height_;
+}
+
+int Field::getCell(int row, int col) const {
+    return arr_[row][col];
+}
