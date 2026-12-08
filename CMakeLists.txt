@@ -8,4 +8,6 @@ add_executable(tetris
         figure.cpp
         figure.hpp
         "shapes.hpp"
+        field.cpp
+        field.hpp
 )
