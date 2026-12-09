@@ -7,6 +7,7 @@
 class Renderer {
 public:
     void draw(const Game& game);
+    void drawLobby(const Game& game);
 
 private:
     void drawField(const Field& field);

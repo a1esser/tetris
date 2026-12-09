@@ -1,60 +1,73 @@
 #include <iostream>
 #include <algorithm>
 
-#include "shapes.hpp"
-#include "figure.hpp"
-#include "field.hpp"
-#include "game.hpp"
-#include "renderer.hpp"
+#include "src/game.hpp"
+#include "src/renderer.hpp"
 
 #include "raylib.h"
 
+enum class State { Lobby, Playing };
+
 int main() {
-    Game game;
-    Renderer renderer;
-    double fallTimer = 0;
-
-    InitWindow(1000, 1200, "Tetris");
+    InitWindow(700, 800, "Tetris");
     SetTargetFPS(120);
+    SetExitKey(KEY_NULL);
 
-    while (!WindowShouldClose()) {
-        double interval = game.getFallInterval();
+    {
+        Game game;
+        Renderer renderer;
+        State state = State::Lobby;
+        bool shouldExit = false;
+        double fallTimer = 0;
 
-        if (IsKeyPressed(KEY_LEFT)) {
-            game.moveLeft();
-        }
-        if (IsKeyPressed(KEY_RIGHT)) {
-            game.moveRight();
-        }
-        if (IsKeyPressed(KEY_UP)) {
-            game.rotateFigure();
-        }
-        if (IsKeyDown(KEY_DOWN)) {
-            interval = std::min(interval, 0.05);
-        }
-        if (IsKeyPressed(KEY_P)) {
-            game.pause();
-        }
-        if (IsKeyPressed(KEY_R)) {
-            game.restart();
-            fallTimer = 0;
-        }
+        while (!shouldExit && !WindowShouldClose()) {
+            if (state == State::Lobby) {
+                if (IsKeyPressed(KEY_ENTER)) {
+                    game.restart();
+                    fallTimer = 0;
+                    state = State::Playing;
+                }
+                if (IsKeyPressed(KEY_Q)) {
+                    shouldExit = true;
+                }
+            } else {
+                double interval = game.getFallInterval();
 
-        if (!game.isPaused() && !game.isGameOver()) {
-            fallTimer += GetFrameTime();
-        }
-        if (fallTimer >= interval) {
-            game.update();
-            fallTimer = 0;
-        }
+                if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A)) game.moveLeft();
 
-        BeginDrawing();
-        ClearBackground(BLACK);
-        renderer.draw(game);
-        EndDrawing();
+                if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) game.moveRight();
+
+                if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) game.rotateFigure();
+
+                if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) interval = std::min(interval, 0.05);
+
+                if (IsKeyPressed(KEY_P)) game.pause();
+
+                if (IsKeyPressed(KEY_R)) {
+                    game.restart();
+                    fallTimer = 0;
+                }
+                if (IsKeyPressed(KEY_Q)) {
+                    state = State::Lobby;
+                }
+
+                if (!game.isPaused() && !game.isGameOver()) {
+                    fallTimer += GetFrameTime();
+                    if (fallTimer >= interval) {
+                        game.update();
+                        fallTimer = 0;
+                    }
+                }
+            }
+
+            BeginDrawing();
+            ClearBackground(BLACK);
+            if (state == State::Lobby) renderer.drawLobby(game);
+            else                       renderer.draw(game);
+            EndDrawing();
+        }
     }
 
     CloseWindow();
-
     return 0;
 }

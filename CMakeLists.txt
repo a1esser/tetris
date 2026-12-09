@@ -5,15 +5,15 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(tetris
         main.cpp
-        "shapes.hpp"
-        figure.cpp
-        figure.hpp
-        field.cpp
-        field.hpp
-        game.cpp
-        game.hpp
-        renderer.cpp
-        renderer.hpp
+        "src/shapes.hpp"
+        src/figure.cpp
+        src/figure.hpp
+        src/field.cpp
+        src/field.hpp
+        src/game.cpp
+        src/game.hpp
+        src/renderer.cpp
+        src/renderer.hpp
 )
 
 find_package(raylib REQUIRED)
