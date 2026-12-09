@@ -9,9 +9,11 @@
 enum class State { Lobby, Playing };
 
 int main() {
-    InitWindow(700, 800, "Tetris");
+    InitWindow(670, 800, "Tetris");
     SetTargetFPS(120);
     SetExitKey(KEY_NULL);
+
+    const Texture2D background = LoadTexture("../src/background.png");
 
     {
         Game game;
@@ -62,12 +64,14 @@ int main() {
 
             BeginDrawing();
             ClearBackground(BLACK);
+            DrawTexture(background, 0, 0, GRAY);
             if (state == State::Lobby) renderer.drawLobby(game);
             else                       renderer.draw(game);
             EndDrawing();
         }
     }
 
+    UnloadTexture(background);
     CloseWindow();
     return 0;
 }
