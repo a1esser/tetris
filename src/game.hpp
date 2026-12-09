@@ -30,6 +30,10 @@ public:
     int getLevel() const;
 
     double getFallInterval() const;
+
+    void softDrop();
+    void hardDrop();
+
 private:
     Field field_;
     Figure currentFigure_;

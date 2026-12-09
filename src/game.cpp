@@ -143,3 +143,29 @@ double Game::getFallInterval() const {
     interval = std::max(interval, 0.08);
     return interval;
 }
+
+void Game::softDrop() {
+    if (isPaused() || isGameOver()) return;
+    currentFigure_.move(0, 1);
+    if (field_.canPlace(currentFigure_)) {
+        score_ += 1;
+    } else {
+        currentFigure_.move(0, -1);
+    }
+}
+
+void Game::hardDrop() {
+    while (true) {
+        currentFigure_.move(0, 1);
+        if (field_.canPlace(currentFigure_)) {
+            score_ += 2;
+        } else {
+            currentFigure_.move(0, -1);
+            break;
+        }
+    }
+    field_.place(currentFigure_);
+    int num = field_.clearLines();
+    calculateScore(num);
+    spawnFigure();
+}

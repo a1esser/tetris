@@ -22,6 +22,7 @@ int main() {
         State state = State::Lobby;
         bool shouldExit = false;
         double fallTimer = 0;
+        double softDropTimer = 0;
         int bestScore = loadBestScore("../src/best.txt");
         int previousRecord = bestScore;
 
@@ -46,7 +47,17 @@ int main() {
 
                 if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) game.rotateFigure();
 
-                if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) interval = std::min(interval, 0.05);
+                if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) {
+                    softDropTimer += GetFrameTime();
+                    if (softDropTimer >= 0.05) {
+                        game.softDrop();
+                        softDropTimer = 0;
+                    }
+                } else {
+                    softDropTimer = 0;
+                }
+
+                if (IsKeyPressed(KEY_SPACE)) game.hardDrop();
 
                 if (IsKeyPressed(KEY_P)) game.pause();
 

@@ -151,7 +151,7 @@ void Renderer::drawInfo(const Game& game, int currentRecord, int newRecord) {
             int text3 = MeasureText(line3, 24);
 
             DrawText(line1, center_x - text1 / 2, center_y - 60, 50, WHITE);
-            DrawText(line2, center_x - text2 / 2, center_y - 5, 30, GOLD);
+            DrawText(line2, center_x - text2 / 2, center_y - 7, 30, GOLD);
             DrawText(line3, center_x - text3 / 2, center_y + 30, 24, WHITE);
         } else {
             const char* line1 = "GAME OVER";
