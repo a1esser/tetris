@@ -3,6 +3,7 @@
 
 #include "src/game.hpp"
 #include "src/renderer.hpp"
+#include "src/bestscore.hpp"
 
 #include "raylib.h"
 
@@ -21,15 +22,19 @@ int main() {
         State state = State::Lobby;
         bool shouldExit = false;
         double fallTimer = 0;
+        int bestScore = loadBestScore("../src/best.txt");
+        int previousRecord = bestScore;
+
 
         while (!shouldExit && !WindowShouldClose()) {
             if (state == State::Lobby) {
                 if (IsKeyPressed(KEY_ENTER)) {
+                    previousRecord = bestScore;
                     game.restart();
                     fallTimer = 0;
                     state = State::Playing;
                 }
-                if (IsKeyPressed(KEY_Q)) {
+                if (IsKeyPressed(KEY_Q) || IsKeyPressed(KEY_ESCAPE)) {
                     shouldExit = true;
                 }
             } else {
@@ -46,10 +51,13 @@ int main() {
                 if (IsKeyPressed(KEY_P)) game.pause();
 
                 if (IsKeyPressed(KEY_R)) {
+                    updateBestScore(game, bestScore);
+                    previousRecord = bestScore;
                     game.restart();
                     fallTimer = 0;
                 }
-                if (IsKeyPressed(KEY_Q)) {
+                if (IsKeyPressed(KEY_Q) || IsKeyPressed(KEY_ESCAPE)) {
+                    updateBestScore(game, bestScore);
                     state = State::Lobby;
                 }
 
@@ -60,13 +68,18 @@ int main() {
                         fallTimer = 0;
                     }
                 }
+
+                if (game.isGameOver()) {
+                    updateBestScore(game, bestScore);
+                }
             }
 
             BeginDrawing();
             ClearBackground(BLACK);
             DrawTexture(background, 0, 0, GRAY);
-            if (state == State::Lobby) renderer.drawLobby(game);
-            else                       renderer.draw(game);
+
+            if (state == State::Lobby) renderer.drawLobby(game, bestScore);
+            else                       renderer.draw(game, previousRecord, game.getScore());
             EndDrawing();
         }
     }

@@ -1,4 +1,5 @@
 #include "renderer.hpp"
+#include <string>
 
 const int hide_rows = 2;
 const int scale = 35;
@@ -10,8 +11,21 @@ Color getColor(int type) {
     return colors[type - 1];
 }
 
-void Renderer::drawLobby(const Game& game) {
+void Renderer::drawLobby(const Game& game, int currentRecord) {
     int center_y = game.getField().getHeight() * scale / 2;
+
+    int maxWidth = MeasureText("Enter - Play", 40);
+    int padding_x = 30;
+    int padding_y = 20;
+
+    Rectangle menuBox = {
+        (670 - maxWidth) / 2.0f - padding_x,
+        (float)center_y - padding_y,
+        (float)maxWidth + padding_x * 2,
+        90.0f + padding_y * 2
+    };
+    DrawRectangleRec(menuBox, Fade(BLACK, 0.7f));
+    DrawRectangleLinesEx(menuBox, 3.0f, WHITE);
 
     const char* letters[] = {"T", "E", "T", "R", "I", "S"};
     Color colors[] = {RED, ORANGE, YELLOW, GREEN, SKYBLUE, PURPLE};
@@ -24,28 +38,20 @@ void Renderer::drawLobby(const Game& game) {
         current_x += MeasureText(letters[i], 80) + 80 / 10;
     }
 
-    DrawText(TextFormat("Enter - Play"), (670 - MeasureText("Enter - Play", 40)) / 2, center_y, 40, GREEN);
-    DrawText(TextFormat("Q - Exit"), (670 - MeasureText("Q - Exit", 40)) / 2, center_y + 50, 40, RED);
-
-    int maxWidth = MeasureText("Enter - Play", 40);
-    int padding_x = 30;
-    int padding_y = 20;
-
-    Rectangle menuBox = {
-        (670 - maxWidth) / 2.0f - padding_x,
-        (float)center_y - padding_y,
-        (float)maxWidth + padding_x * 2,
-        90.0f + padding_y * 2
-    };
-
-    DrawRectangleLinesEx(menuBox, 3.0f, WHITE);
+    DrawText("Play - Enter", (670 - MeasureText("Play - Enter", 40)) / 2, center_y, 40, GREEN);
+    DrawText("Exit - Q", (670 - MeasureText("Exit - Q", 40)) / 2, center_y + 50, 40, RED);
+    if (currentRecord == 0) {
+        DrawText("Record: 0", (670 - MeasureText("Record: 0", 30)) / 2, center_y + 125, 30, GOLD);
+    } else {
+        DrawText(TextFormat("Record: %d", currentRecord), (670 - MeasureText(TextFormat("Record: %d", currentRecord), 30)) / 2, center_y + 125, 30, GOLD);
+    }
 }
 
-void Renderer::draw(const Game& game) {
+void Renderer::draw(const Game& game, int currentRecord, int newRecord) {
     drawField(game.getField());
     drawFigure(game.getCurrentFigure());
     drawNextFigure(game.getNextFigure());
-    drawInfo(game);
+    drawInfo(game, currentRecord, newRecord);
 }
 
 //--------------------------------------------------------------------
@@ -98,7 +104,7 @@ void Renderer::drawNextFigure(const Figure& figure) {
     }
 }
 
-void Renderer::drawInfo(const Game& game) {
+void Renderer::drawInfo(const Game& game, int currentRecord, int newRecord) {
     int score = game.getScore();
     int level = game.getLevel();
 
@@ -113,6 +119,7 @@ void Renderer::drawInfo(const Game& game) {
 
     DrawText(TextFormat("Score: %d", score), 435, 50, 30, SKYBLUE );
     DrawText(TextFormat("Level: %d", level), 435, 85, 30, PURPLE );
+
     DrawText(TextFormat("---Control---"), 435, 370, 27, LIGHTGRAY );
     DrawText(TextFormat("Left: A"), 435, 410, 25, WHITE );
     DrawText(TextFormat("Right: D"), 435, 440, 25, WHITE );
@@ -122,16 +129,40 @@ void Renderer::drawInfo(const Game& game) {
     DrawText(TextFormat("Restart: R"), 435, 570, 25, YELLOW );
     DrawText(TextFormat("Exit: Q"), 435, 610, 25, RED );
 
+    if (currentRecord == 0) {
+        DrawText("Record: 0", 435, 670, 30, GOLD );
+    } else {
+        DrawText(TextFormat("Record: \n%d", currentRecord), 435, 670, 30, GOLD );
+    }
+
     int fieldW = game.getField().getWidth() * scale;
     int fieldH = (game.getField().getHeight() - hide_rows) * scale;
     int center_x = mv_x + fieldW / 2;
     int center_y = mv_y + fieldH / 2;
     if (game.isGameOver()) {
         DrawRectangle(mv_x, mv_y, fieldW, fieldH, Fade(BLACK, 0.6f));
-        int text_1 = MeasureText("GAME OVER", 50);
-        DrawText("GAME OVER", center_x - text_1 / 2, center_y - 25, 50, WHITE);
-        int text_2 = MeasureText("Press R to restart", 24);
-        DrawText("Press R to restart", center_x - text_2 / 2, center_y + 40, 24, WHITE);
+        if (newRecord > currentRecord) {
+            const char* line1 = "GAME OVER";
+            const char* line2 = TextFormat("NEW RECORD! - %d", newRecord);
+            const char* line3 = "Press R to restart";
+
+            int text1 = MeasureText(line1, 50);
+            int text2 = MeasureText(line2, 30);
+            int text3 = MeasureText(line3, 24);
+
+            DrawText(line1, center_x - text1 / 2, center_y - 60, 50, WHITE);
+            DrawText(line2, center_x - text2 / 2, center_y - 5, 30, GOLD);
+            DrawText(line3, center_x - text3 / 2, center_y + 30, 24, WHITE);
+        } else {
+            const char* line1 = "GAME OVER";
+            const char* line2 = TextFormat("Press R to restart");
+
+            int text1 = MeasureText(line1, 50);
+            int text2 = MeasureText(line2, 24);
+
+            DrawText(line1, center_x - text1 / 2, center_y - 30, 50, WHITE);
+            DrawText(line2, center_x - text2 / 2, center_y + 35, 24, WHITE);
+        }
     }else if (game.isPaused()) {
         DrawRectangle(mv_x, mv_y, fieldW, fieldH, Fade(BLACK, 0.6f));
         int text_1 = MeasureText("PAUSED", 50);

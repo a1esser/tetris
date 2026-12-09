@@ -6,14 +6,14 @@
 
 class Renderer {
 public:
-    void draw(const Game& game);
-    void drawLobby(const Game& game);
+    void draw(const Game& game, int currentRecord, int newRecord);
+    void drawLobby(const Game& game, int currentRecord);
 
 private:
     void drawField(const Field& field);
     void drawFigure(const Figure& figure);
     void drawNextFigure(const Figure& figure);
-    void drawInfo(const Game& game);
+    void drawInfo(const Game& game, int currentRecord, int newRecord);
 };
 
 

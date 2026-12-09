@@ -14,6 +14,8 @@ add_executable(tetris
         src/game.hpp
         src/renderer.cpp
         src/renderer.hpp
+        src/bestScore.hpp
+        src/bestScore.cpp
 )
 
 find_package(raylib REQUIRED)
