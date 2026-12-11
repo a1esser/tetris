@@ -6,13 +6,19 @@
 #include "src/bestscore.hpp"
 
 #include "raylib.h"
+#include "src/background.h"
 
 enum class State { Lobby, Playing };
 
 int main() {
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI);
     InitWindow(670, 800, "Tetris");
     SetTargetFPS(120);
     SetExitKey(KEY_NULL);
+
+    // For Build on Windows
+    // Image img = { BACKGROUND_DATA, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, BACKGROUND_FORMAT };
+    // const Texture2D background = LoadTextureFromImage(img);
 
     const Texture2D background = LoadTexture("../src/background.png");
 

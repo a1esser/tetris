@@ -49,6 +49,7 @@ void Renderer::drawLobby(const Game& game, int currentRecord) {
 
 void Renderer::draw(const Game& game, int currentRecord, int newRecord) {
     drawField(game.getField());
+    drawFallFigure(game.getCurrentFigure(), game.getField());
     drawFigure(game.getCurrentFigure());
     drawNextFigure(game.getNextFigure());
     drawInfo(game, currentRecord, newRecord);
@@ -169,5 +170,27 @@ void Renderer::drawInfo(const Game& game, int currentRecord, int newRecord) {
         DrawText("PAUSED", center_x - text_1 / 2, center_y - 25, 50, WHITE);
         int text_2 = MeasureText("Press P to continue", 24);
         DrawText("Press P to continue", center_x - text_2 / 2, center_y + 40, 24, WHITE);
+    }
+}
+
+void Renderer::drawFallFigure(const Figure& figure, const Field& field) {
+    Figure ghost = figure;
+    while (true) {
+        ghost.move(0, 1);
+        if (!field.canPlace(ghost)) {
+            ghost.move(0, -1);
+            break;
+        }
+    }
+
+    const int (*shape)[4] = figure.getShape();
+    for (int i = 0; i < 4; i ++) {
+        for (int j = 0; j < 4; j ++) {
+            if (shape[i][j] == 1 && ghost.getY() + i >= hide_rows ) {
+                int x = mv_x + (ghost.getX() + j) * scale;
+                int y = mv_y + (ghost.getY() + i - hide_rows) * scale;
+                DrawRectangle(x, y, scale, scale, Fade(getColor(ghost.getType()), 0.25f));
+            }
+        }
     }
 }
