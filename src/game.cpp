@@ -80,12 +80,6 @@ bool Game::isGameOver() const {
     return gameOver_;
 }
 
-// void Game::start() {
-//     while (!isGameOver()) {
-//         update();
-//     }
-// }
-
 void Game::moveLeft() {
     if (isPaused()) {
         return;
@@ -155,6 +149,8 @@ void Game::softDrop() {
 }
 
 void Game::hardDrop() {
+    if (isPaused() || isGameOver()) return;
+
     while (true) {
         currentFigure_.move(0, 1);
         if (field_.canPlace(currentFigure_)) {

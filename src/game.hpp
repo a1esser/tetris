@@ -8,7 +8,6 @@ class Game {
 public:
     Game();
 
-    void start();
     void spawnFigure();
     void update();
     void calculateScore(int num);

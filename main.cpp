@@ -17,10 +17,10 @@ int main() {
     SetExitKey(KEY_NULL);
 
     // For Build on Windows
-    // Image img = { BACKGROUND_DATA, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, BACKGROUND_FORMAT };
-    // const Texture2D background = LoadTextureFromImage(img);
+    Image img = { BACKGROUND_DATA, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, BACKGROUND_FORMAT };
+    const Texture2D background = LoadTextureFromImage(img);
 
-    const Texture2D background = LoadTexture("../src/background.png");
+    // const Texture2D background = LoadTexture("../src/background.png");
 
     {
         Game game;
@@ -63,7 +63,10 @@ int main() {
                     softDropTimer = 0;
                 }
 
-                if (IsKeyPressed(KEY_SPACE)) game.hardDrop();
+                if (IsKeyPressed(KEY_SPACE)) {
+                    game.hardDrop();
+                    fallTimer = 0;
+                }
 
                 if (IsKeyPressed(KEY_P)) game.pause();
 
